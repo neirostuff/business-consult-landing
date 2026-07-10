@@ -43,6 +43,8 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
+        html { overflow-x: hidden; }
+
         body {
             background-color: var(--bg-dark);
             background-image: var(--gradient-dark);
@@ -160,7 +162,17 @@
         footer { border-top: 1px solid var(--border-light); padding: 48px 0; background: #050608; font-size: 0.9rem; color: var(--text-muted); }
         .footer-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
 
-        .mobile-cta { display: none; position: fixed; bottom: 20px; left: 20px; right: 20px; z-index: 99; }
+        /* Mobile Sticky CTA — fix: using vw units to prevent overflow */
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: calc(100vw - 40px);
+            max-width: calc(100vw - 40px);
+            z-index: 99;
+            overflow: hidden;
+        }
         .mobile-cta-btn { width: 100%; background: var(--gradient-gold); color: #000; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); border-radius: 12px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-headers); font-size: 0.9rem; font-weight: 700; }
 
         .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
